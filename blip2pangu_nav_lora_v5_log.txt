@@ -1,0 +1,42 @@
+{
+    "run": {
+        "output_dir": "/data1/blip2pangu_nav/lora_v5",
+        "device": "npu",
+        "distributed": true,
+        "use_deepspeed": true,
+        "deepspeed_config": "/root/WorkSpace/pgn/configs/deepspeed_zero2.json",
+        "max_epoch": 2,
+        "init_lr": 5e-05,
+        "min_lr": 5e-06,
+        "weight_decay": 0.05,
+        "lr_sched": "linear_warmup_cosine_lr",
+        "warmup_steps": 1500,
+        "warmup_lr": 5e-08,
+        "amp": true,
+        "batch_size_train": 1,
+        "accum_grad_iters": 8,
+        "num_workers": 8,
+        "log_freq": 50,
+        "evaluate": false,
+        "seed": 42,
+        "dist_url": "env://",
+        "world_size": 8,
+        "npu": 0,
+        "rank": 0,
+        "dist_backend": "hccl"
+    },
+    "model": {
+        "arch": "blip2_pangu",
+        "pretrained_ckpt_path": "/data1/blip2pangu_checkpoint_continue_train_stage2/20260108025/checkpoint_9.pth",
+        "pretrained_strict": false
+    },
+    "datasets": {
+        "train": {
+            "json_dir": "/data1/VLN_DATA/habitat/expert_data_collection/jsons",
+            "image_root_dir": "/data1/VLN_DATA/habitat/expert_data_collection/images",
+            "history_frames": 4
+        }
+    }
+}
+{"train_loss": 0.24522481161551204, "train_epoch": 0, "train_stride": 4}
+{"train_loss": 0.20588233358141214, "train_epoch": 1, "train_stride": 4}

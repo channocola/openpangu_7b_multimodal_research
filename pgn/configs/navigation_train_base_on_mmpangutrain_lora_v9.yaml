@@ -1,0 +1,45 @@
+run:
+  # --- 基础路径与设备 ---
+  output_dir: "/data1/blip2pangu_nav/lora_v9" #再练五轮，确认v8隐藏思考prompt的有用后继续微调
+  device: "npu"
+  distributed: True
+  use_deepspeed: True
+  deepspeed_config: "/root/WorkSpace/pgn/configs/deepspeed_zero2.json"
+
+  # --- 训练节奏 ---
+  max_epoch: 5          
+  init_lr: 2e-5              
+  min_lr: 2e-6               # 保持 1/10 比例
+  weight_decay: 0.05         # 保持不变
+  lr_sched: "linear_warmup_cosine_lr"
+  warmup_steps: 1500         # 保持不变
+  warmup_lr: 2e-8           # 从更小的值开始预热，增加安全性
+  
+  # --- 显存与效率优化 ---
+  amp: True              # 开启自动混合精度
+  batch_size_train: 1    # 5 帧图像序列较大，单卡 BS 保持 1
+  accum_grad_iters: 8    # 梯度累加。等效 Batch Size = 8卡 * 1BS * 8累加 = 64
+  num_workers: 8         # 增加并行读取，防止 5090/NPU 在索引重构时闲置
+  
+  # --- 评价与监控 ---
+  log_freq: 50           
+  evaluate: False
+  seed: 42               # 固定随机种子，保证分布式采样一致性
+
+model:
+  # --- 模型架构与权重 ---
+  arch: "blip2_pangu"
+  pretrained_ckpt_path: "/data1/blip2pangu_nav/lora_v8/20260129110/checkpoint_1"
+  pretrained_strict: False 
+
+datasets:
+  train:
+    json_dir: "/data1/VLN_DATA/habitat/expert_data_collection/jsons"
+    image_root_dir: "/data1/VLN_DATA/habitat/expert_data_collection/images"
+    history_frames: 4     # 滑窗历史帧数 (总长度 = 4+1 = 5)
+  # val:
+  #   json_dir: "/data1/VLN_DATA/habitat/test_data/jsons"
+  #   image_root_dir: "/data1/VLN_DATA/habitat/test_data/images"
+  #   history_frames: 4
+
+  

@@ -1,0 +1,36 @@
+run:
+  # --- 基础路径与设备 ---
+  output_dir: "/root/WorkSpace/pgn"
+  device: "npu"
+  distributed: True
+  use_deepspeed: True
+  # 注意：请务必确保这个 json 里 fp16=true, bf16=false
+  deepspeed_config: "/root/WorkSpace/pgn/configs/deepspeed_infer.json"
+
+  # --- 推理控制 ---
+  train: False            # 触发 Runner 的 FP16 转换拦截
+  evaluate: True 
+  max_epoch: 1 
+  seed: 42
+  
+  # --- 效率优化 ---
+  amp: True               # 开启混合精度，配合 half() 实现全 FP16 推理
+  batch_size_train: 1 
+  num_workers: 8 
+
+model:
+  arch: "blip2_pangu"
+  # 这里写你训练好的 LoRA 权重或 Full 权重的路径
+  pretrained_ckpt_path: "/data1/blip2pangu_nav/lora_v8/20260129110/checkpoint_1"
+  pretrained_strict: False 
+
+datasets:
+  val:
+    # json_dir: "/data1/VLN_DATA/habitat/test_data/jsons"
+    # image_root_dir: "/data1/VLN_DATA/habitat/test_data/images"
+    # history_frames: 4
+    json_dir: "/data1/VLN_DATA/habitat/train_data_for_test/jsons"
+    image_root_dir: "/data1/VLN_DATA/habitat/train_data_for_test/images"
+    history_frames: 4
+
+    

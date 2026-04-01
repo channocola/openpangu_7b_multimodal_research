@@ -1,0 +1,134 @@
+{
+    "run": {
+        "task": "image_text_pretrain",
+        "lr_sched": "linear_warmup_cosine_lr",
+        "init_lr": 0.0001,
+        "min_lr": 1e-05,
+        "warmup_lr": 1e-06,
+        "weight_decay": 0.05,
+        "max_epoch": 10,
+        "batch_size_train": 4,
+        "batch_size_eval": 4,
+        "num_workers": 4,
+        "warmup_steps": 2000,
+        "seed": 42,
+        "output_dir": "/data1/blip2pangu_checkpoint_continue_train_stage2",
+        "amp": false,
+        "resume_ckpt_path": null,
+        "evaluate": false,
+        "train_splits": [
+            "train"
+        ],
+        "device": "npu",
+        "world_size": 8,
+        "dist_url": "env://",
+        "distributed": true,
+        "rank": 0,
+        "npu": 0,
+        "dist_backend": "hccl"
+    },
+    "model": {
+        "arch": "blip2_pangu",
+        "load_finetuned": false,
+        "pretrained": "/data1/blip2pangu_checkpoint_continue_train/20260104205/checkpoint_9.pth",
+        "finetuned": "",
+        "prompt": "",
+        "model_type": "pretrain_pangu",
+        "load_pretrained": true,
+        "freeze_vit": true
+    },
+    "preprocess": {
+        "vis_processor": {
+            "train": {
+                "name": "blip_image_train",
+                "image_size": 224
+            },
+            "eval": {
+                "name": "blip_image_eval",
+                "image_size": 224
+            }
+        },
+        "text_processor": {
+            "train": {
+                "name": "blip_caption"
+            },
+            "eval": {
+                "name": "blip_caption"
+            }
+        }
+    },
+    "datasets": {
+        "coco_caption": {
+            "dataset_card": "dataset_card/coco_caption.md",
+            "data_type": "images",
+            "build_info": {
+                "annotations": {
+                    "train": {
+                        "url": "https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_train.json",
+                        "md5": "aa31ac474cf6250ebb81d18348a07ed8",
+                        "storage": "coco/annotations/coco_karpathy_train.json"
+                    },
+                    "val": {
+                        "url": "https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_val.json",
+                        "md5": "b273847456ef5580e33713b1f7de52a0",
+                        "storage": "coco/annotations/coco_karpathy_val.json"
+                    },
+                    "test": {
+                        "url": "https://storage.googleapis.com/sfr-vision-language-research/datasets/coco_karpathy_test.json",
+                        "md5": "3ff34b0ef2db02d01c37399f6a2a6cd1",
+                        "storage": "coco/annotations/coco_karpathy_test.json"
+                    }
+                },
+                "images": {
+                    "storage": "coco/images/"
+                }
+            },
+            "vis_processor": {
+                "train": {
+                    "name": "blip2_image_train",
+                    "image_size": 224
+                }
+            },
+            "text_processor": {
+                "train": {
+                    "name": "blip_caption"
+                }
+            }
+        },
+        "vg_caption": {
+            "data_type": "images",
+            "build_info": {
+                "annotations": {
+                    "train": {
+                        "url": "https://storage.googleapis.com/sfr-vision-language-research/LAVIS/datasets/visual_genome/vg_caption.json",
+                        "storage": "vg/annotations/vg_caption.json"
+                    }
+                },
+                "images": {
+                    "storage": "vg/images/"
+                }
+            },
+            "vis_processor": {
+                "train": {
+                    "name": "blip_image_train",
+                    "image_size": 224
+                }
+            },
+            "text_processor": {
+                "train": {
+                    "name": "blip_caption"
+                }
+            }
+        }
+    }
+}
+{"train_lr": "0.000", "train_loss": "2.458"}
+{"train_lr": "0.000", "train_loss": "2.466"}
+{"train_lr": "0.000", "train_loss": "2.411"}
+{"train_lr": "0.000", "train_loss": "2.381"}
+{"train_lr": "0.000", "train_loss": "2.354"}
+{"train_lr": "0.000", "train_loss": "2.321"}
+{"train_lr": "0.000", "train_loss": "2.284"}
+{"train_lr": "0.000", "train_loss": "2.249"}
+{"train_lr": "0.000", "train_loss": "2.219"}
+{"train_lr": "0.000", "train_loss": "2.194"}

@@ -1,0 +1,20 @@
+{
+  "train_micro_batch_size_per_gpu": 1,
+  "gradient_accumulation_steps": 1,
+  "zero_optimization": {
+    "stage": 0,
+    "allgather_partitions": true,
+    "reduce_scatter": true,
+    "allgather_bucket_size": 500000000,
+    "overlap_comm": true,
+    "contiguous_gradients": true
+  },
+  "fp16": {
+    "enabled": true,
+    "auto_cast": true
+  },
+  "bf16": {
+    "enabled": false
+  },
+  "steps_per_print": 2000
+}
